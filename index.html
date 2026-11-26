@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Wedding Invitation | Dr. Sumayya & Mohammad</title>
+  
+  <!-- SEO & Social Sharing Meta Tags -->
+  <meta name="description" content="Together with their families, Dr. Sumayya & Mohammad cordially invite you to celebrate their marriage ceremony on Monday, 11 January 2027 at Shadi Mahal Auditorium, Vatakara.">
+  <meta name="author" content="Dr. Sumayya & Mohammad">
+  <meta name="theme-color" content="#7A2432">
+  
+  <!-- Open Graph / WhatsApp / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Wedding Invitation | Dr. Sumayya & Mohammad">
+  <meta property="og:description" content="We cordially invite you to celebrate the marriage ceremony of Dr. Sumayya & Mohammad on Monday, 11th January 2027 at Shadi Mahal Auditorium, Vatakara.">
+  <meta property="og:url" content="https://sumayya-mohammad-wedding.github.io/">
+  <meta property="og:image" content="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='630' viewBox='0 0 1200 630'><rect width='100%25' height='100%25' fill='%237A2432'/><rect x='40' y='40' width='1120' height='550' fill='none' stroke='%23C9A24D' stroke-width='3'/><text x='50%25' y='42%25' font-family='serif' font-size='64' fill='%23FBF6EC' text-anchor='middle'>Dr. Sumayya &amp; Mohammad</text><text x='50%25' y='58%25' font-family='sans-serif' font-size='26' fill='%23C9A24D' letter-spacing='6' text-anchor='middle'>WEDDING INVITATION &bull; 11 JAN 2027</text></svg>">
+  
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Wedding Invitation | Dr. Sumayya & Mohammad">
+  <meta name="twitter:description" content="Together with their families, Dr. Sumayya & Mohammad cordially invite you to celebrate their wedding ceremony.">
+
+  <!-- Inline SVG Favicon (Luxury Wax Seal Monogram) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%237A2432' stroke='%23C9A24D' stroke-width='4'/><circle cx='50' cy='50' r='38' fill='none' stroke='%23C9A24D' stroke-width='1.5' stroke-dasharray='4 2'/><text x='50' y='58' font-family='serif' font-size='30' font-weight='bold' fill='%23FBF6EC' text-anchor='middle'>S&amp;M</text></svg>">
+
+  <!-- Google Fonts Preconnect & Styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="is-locked">
+
+  <!-- Top Golden Scroll Progress Indicator -->
+  <div id="scroll-progress-bar" class="scroll-progress-bar" aria-hidden="true"></div>
+
+  <!-- Page Load Intro Loader (ECG Heartbeat Line + Initials) -->
+  <div id="page-loader" class="page-loader" aria-hidden="true">
+    <div class="loader-inner">
+      <span class="loader-monogram">S <span class="loader-amp">&amp;</span> M</span>
+      <svg class="ecg-svg ecg-loader" viewBox="0 0 260 44" fill="none" aria-hidden="true">
+        <path class="ecg-track" d="M 10,24 L 78,24 Q 84,18 90,24 L 98,24 L 103,29 L 111,6 L 119,38 L 125,24 L 136,24 Q 144,18 152,24 L 224,24" />
+        <path class="ecg-track-heart" d="M 232,29 C 232,29 224,23.5 224,18.5 C 224,15.8 226.2,14 228.5,14 C 230.2,14 231.4,15 232,16.4 C 232.6,15 233.8,14 235.5,14 C 237.8,14 240,15.8 240,18.5 C 240,23.5 232,29 232,29 Z" />
+        <path class="ecg-line" d="M 10,24 L 78,24 Q 84,18 90,24 L 98,24 L 103,29 L 111,6 L 119,38 L 125,24 L 136,24 Q 144,18 152,24 L 224,24" />
+        <path class="ecg-heart" d="M 232,29 C 232,29 224,23.5 224,18.5 C 224,15.8 226.2,14 228.5,14 C 230.2,14 231.4,15 232,16.4 C 232.6,15 233.8,14 235.5,14 C 237.8,14 240,15.8 240,18.5 C 240,23.5 232,29 232,29 Z" />
+      </svg>
+      <p class="loader-caption">The Wedding Invitation</p>
+    </div>
+  </div>
+
+  <!-- Transition Aura Loader (Plays smoothly during seal opening) -->
+  <div id="transition-loader" class="transition-loader is-hidden" aria-hidden="true">
+    <div class="transition-spinner">
+      <div class="spinner-particle"></div>
+      <div class="spinner-particle"></div>
+      <div class="spinner-particle"></div>
+    </div>
+    <span class="transition-text">Opening Invitation</span>
+  </div>
+
+  <!-- Ambient Background Canvas: Golden Bokeh Sparkles & Delicate Rose Petals -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Audio Element with Music Asset -->
+  <audio id="bg-music" preload="auto" loop>
+    <source src="assets/music.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Floating Audio Mute / Unmute Button -->
+  <button id="music-btn" class="music-toggle" aria-label="Toggle background music" title="Toggle background music">
+    <div class="music-bars" aria-hidden="true">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </div>
+    <span class="music-label" id="music-status-text">Play Music</span>
+  </button>
+
+  <!-- ============================================== -->
+  <!-- 1. LANDING SCREEN / INTERACTIVE 3D ENVELOPE    -->
+  <!-- ============================================== -->
+  <header id="envelope-screen" class="landing-hero" aria-label="Wedding Invitation Envelope">
+    <div class="landing-content">
+      
+      <p class="landing-overhead" data-config="inviteHeader">We are inviting you to our wedding</p>
+      
+      <h1 class="landing-couple-title couple-pair">
+        <span class="name-unit bride-unit">
+          <span class="engraved-name">Dr. Sumayya</span>
+        </span>
+        <span class="pair-ampersand">&amp;</span>
+        <span class="name-unit groom-unit">
+          <span class="engraved-name">Mohammad</span>
+        </span>
+      </h1>
+
+      <p class="landing-date-sub">11 January 2027 &bull; Vatakara, Kerala</p>
+
+      <!-- 3D Interactive Envelope Container -->
+      <div class="envelope-scene">
+        <div class="envelope-wrapper" id="envelope-element" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Tap to open the invitation envelope">
+          
+          <!-- Back Interior of Envelope -->
+          <div class="envelope-back"></div>
+
+          <!-- The Invitation Card resting inside the envelope -->
+          <div class="envelope-letter" id="envelope-preview-card" aria-hidden="true">
+            <div class="letter-inner">
+              <span class="letter-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>
+              <span class="letter-monogram">S &amp; M</span>
+              <span class="letter-rsvp-hint">Wedding Invitation</span>
+            </div>
+          </div>
+
+          <!-- Envelope Pocket / Front folds -->
+          <div class="envelope-pocket">
+            <div class="pocket-left"></div>
+            <div class="pocket-right"></div>
+            <div class="pocket-bottom"></div>
+          </div>
+
+          <!-- 3D Flap with Wax Seal -->
+          <div class="envelope-flap" id="envelope-flap">
+            <div class="flap-fold"></div>
+            
+            <!-- Realistic 3D Burgundy Wax Seal with Gold-Edged Emboss -->
+            <div class="wax-seal" id="wax-seal-btn" title="Click to break seal and open invitation">
+              <div class="wax-texture"></div>
+              <div class="wax-inner-rim">
+                <span class="seal-initials">S <span class="seal-amp">&amp;</span> M</span>
+                <svg class="seal-stetho-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 4v5a4 4 0 0 0 8 0V4"/>
+                  <path d="M6 4h2M12 4h2"/>
+                  <path d="M10 13v3a4 4 0 0 0 8 0v-2"/>
+                  <path d="M18 12.5c-.8-.9-2.2-.9-2.9 0-.6.7-.5 1.8.2 2.4l2.7 2.3 2.7-2.3c.7-.6.8-1.7.2-2.4-.7-.9-2.1-.9-2.9 0z"/>
+                </svg>
+              </div>
+              <div class="seal-glow"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Interaction Cue / Guidance -->
+      <div class="tap-hint" id="tap-instruction" aria-live="polite">
+        <span class="hint-arrow" aria-hidden="true">&#x2756;</span>
+        <span>Tap the wax seal to open</span>
+        <span class="hint-arrow" aria-hidden="true">&#x2756;</span>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ============================================== -->
+  <!-- 2. REVEALED INVITATION SECTION                 -->
+  <!-- ============================================== -->
+  <main id="invitation-main" class="invitation-main is-hidden" aria-hidden="true">
+
+    <!-- Romantic Welcome Hero (Staggered Name Reveal + Bismillah) -->
+    <section class="intro-reveal" id="intro-reveal">
+      <div class="container text-center">
+        <div class="intro-couple-reveal couple-pair" id="intro-couple-reveal">
+          <span class="name-unit bride-unit intro-step-1">
+            <span class="engraved-name">Dr. Sumayya</span>
+          </span>
+          <span class="pair-ampersand intro-step-2">&amp;</span>
+          <span class="name-unit groom-unit intro-step-3">
+            <span class="engraved-name">Mohammad</span>
+          </span>
+        </div>
+        <p class="arabic-calligraphy" id="arabic-bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+        <p class="bismillah-translation">In the name of Allah, the Most Beneficent and the Most Merciful</p>
+        <div class="ornamental-divider" aria-hidden="true">
+          <span class="divider-line"></span>
+          <span class="divider-gem">&#x2766;</span>
+          <span class="divider-line"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Invitation Parchment Card with Pixel Reveal Container -->
+    <article class="invitation-card-container">
+      <div class="pixel-reveal-wrapper" id="pixel-reveal-wrapper">
+        
+        <!-- Mosaic Pixel Overlay (Staggered dissolve upon first opening) -->
+        <div class="pixel-mosaic-grid" id="pixel-mosaic-grid" aria-hidden="true"></div>
+
+        <div class="parchment-card" id="invitation-card">
+          
+          <!-- Ornate Golden Borders (CSS Art) -->
+          <div class="card-ornament top-left" aria-hidden="true"></div>
+          <div class="card-ornament top-right" aria-hidden="true"></div>
+          <div class="card-ornament bottom-left" aria-hidden="true"></div>
+          <div class="card-ornament bottom-right" aria-hidden="true"></div>
+          <div class="card-inner-frame" aria-hidden="true"></div>
+
+          <div class="card-body">
+
+            <!-- Host Family Section -->
+            <div class="host-section fade-in-scroll">
+              <h2 class="host-names">Mr. Siddique MP &amp; Mrs. Fousiya KVP</h2>
+              <p class="host-address">Jisthimahal, Koyilandivalappu, Vatakara</p>
+            </div>
+
+            <!-- Formal Invitation Verse -->
+            <div class="invitation-verse fade-in-scroll">
+              <p class="lead-invite">
+                We cordially invite your esteemed presence and blessing with family
+                on the auspicious occasion of the Marriage Ceremony of our Daughter
+              </p>
+            </div>
+
+            <!-- The Couple Section -->
+            <section class="couple-spotlight fade-in-scroll" aria-label="The Couple">
+              <div class="couple-pair details-pair">
+                <div class="name-unit bride-unit">
+                  <h3 class="engraved-name">Dr. Sumayya</h3>
+                </div>
+                <span class="pair-ampersand">&amp;</span>
+                <div class="name-unit groom-unit">
+                  <h3 class="engraved-name">Mohammad</h3>
+                </div>
+              </div>
+
+              <!-- Thin Gold ECG Heartbeat Divider -->
+              <div class="ecg-divider" aria-hidden="true">
+                <svg class="ecg-svg ecg-details" viewBox="0 0 260 44" fill="none">
+                  <path class="ecg-line-static" d="M 10,24 L 78,24 Q 84,18 90,24 L 98,24 L 103,29 L 111,6 L 119,38 L 125,24 L 136,24 Q 144,18 152,24 L 224,24" />
+                  <path class="ecg-heart-static" d="M 232,29 C 232,29 224,23.5 224,18.5 C 224,15.8 226.2,14 228.5,14 C 230.2,14 231.4,15 232,16.4 C 232.6,15 233.8,14 235.5,14 C 237.8,14 240,15.8 240,18.5 C 240,23.5 232,29 232,29 Z" />
+                </svg>
+              </div>
+
+              <div class="groom-profile">
+                <p class="parent-line">S/o. Mr. Ashraf K &amp; Mrs. Sulaikha Ashraf</p>
+                <p class="family-residence">Dofar House, Ilahiya Masjid Road, Kottakkal</p>
+              </div>
+            </section>
+
+            <!-- Insha Allah Badge -->
+            <div class="invocation-badge fade-in-scroll">
+              <span class="insha-flourish" aria-hidden="true"></span>
+              <span class="insha-text">Insha Allah</span>
+              <span class="insha-flourish" aria-hidden="true"></span>
+            </div>
+
+            <!-- Main Ceremony Highlight Badge -->
+            <section class="ceremony-date-badge fade-in-scroll" aria-label="Main Ceremony Date and Time">
+              <div class="date-header-row">
+                <div class="date-block-month">Jan 2027</div>
+                <div class="date-block-day">11</div>
+                <div class="date-block-weekday">Monday</div>
+              </div>
+              <div class="hijri-calendar">3 Sha'ban 1448 AH</div>
+              <div class="auspicious-time">
+                <svg class="clock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span>11.00 AM</span>
+              </div>
+            </section>
+
+            <!-- Main Venue Details -->
+            <section class="venue-showcase fade-in-scroll" aria-label="Wedding Venue">
+              <span class="venue-label">Venue</span>
+              <h4 class="venue-name">Shadi Mahal Auditorium</h4>
+              <p class="venue-location">Customs Road, Vatakara</p>
+              <div class="venue-actions">
+                <a href="https://www.google.com/maps/search/?api=1&query=Shadi+Mahal+Auditorium+Customs+Road+Vatakara" 
+                   target="_blank" 
+                   rel="noopener noreferrer" 
+                   class="luxury-btn" 
+                   id="venue-directions-btn">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+                    <circle cx="12" cy="9" r="2.5"/>
+                  </svg>
+                  <span>Get Directions</span>
+                </a>
+              </div>
+            </section>
+
+            <!-- Special Thanks & Hosts -->
+            <section class="special-thanks fade-in-scroll" aria-label="Special Acknowledgements">
+              <div class="ornamental-divider small" aria-hidden="true">
+                <span class="divider-line"></span>
+                <span class="divider-gem">&#x2766;</span>
+                <span class="divider-line"></span>
+              </div>
+              <h5 class="thanks-title">Special Thanks</h5>
+              <p class="thanks-names">Muhammed Shareef, Salman KVP</p>
+              <p class="thanks-families">KVP Family &amp; MP Family</p>
+            </section>
+
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ============================================== -->
+    <!-- 3. LIVE COUNTDOWN SECTION                      -->
+    <!-- ============================================== -->
+    <section class="countdown-section" aria-label="Countdown to Wedding">
+      <div class="container text-center">
+        <h3 class="section-title">Counting Down the Moments</h3>
+        <p class="section-subtitle">Until we begin our blessed new chapter together</p>
+
+        <div class="countdown-grid" id="countdown-timer" role="timer" aria-live="off">
+          <div class="countdown-card">
+            <div class="digit-box"><span id="days" class="digit">00</span></div>
+            <span class="unit">Days</span>
+          </div>
+          <div class="countdown-separator">:</div>
+          <div class="countdown-card">
+            <div class="digit-box"><span id="hours" class="digit">00</span></div>
+            <span class="unit">Hours</span>
+          </div>
+          <div class="countdown-separator">:</div>
+          <div class="countdown-card">
+            <div class="digit-box"><span id="minutes" class="digit">00</span></div>
+            <span class="unit">Minutes</span>
+          </div>
+          <div class="countdown-separator">:</div>
+          <div class="countdown-card">
+            <div class="digit-box"><span id="seconds" class="digit">00</span></div>
+            <span class="unit">Seconds</span>
+          </div>
+        </div>
+
+        <div id="countdown-completed" class="countdown-celebration is-hidden">
+          <h4>Today is the day!</h4>
+          <p>The celebrations are underway. May Allah shower his blessings upon this union.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- 5. FOOTER                                      -->
+    <!-- ============================================== -->
+    <footer class="invitation-footer">
+      <div class="container text-center">
+        <div class="footer-monogram" aria-hidden="true">S &amp; M</div>
+        <p class="footer-blessing">
+          "And among His signs is this, that He created for you mates from among yourselves, 
+          that you may dwell in tranquility with them, and He has put love and mercy between your hearts."
+        </p>
+        <p class="footer-verse-citation">— Surah Ar-Rum (30:21)</p>
+        <p class="footer-thanks">With joyous hearts &amp; loving prayers,</p>
+        <div class="footer-couple-names couple-pair">
+          <span class="name-unit bride-unit">
+            <span class="engraved-name">Dr. Sumayya</span>
+          </span>
+          <span class="pair-ampersand">&amp;</span>
+          <span class="name-unit groom-unit">
+            <span class="engraved-name">Mohammad</span>
+          </span>
+        </div>
+        <p class="footer-family-credit">And the KVP &amp; MP Families</p>
+      </div>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
