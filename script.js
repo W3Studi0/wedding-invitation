@@ -43,11 +43,6 @@ const WEDDING_CONFIG = {
     families: "KVP Family & MP Family"
   },
 
-  // Audio settings
-  audio: {
-    source: "assets/music.mp3",
-    storageKey: "wedding_music_muted"
-  }
 };
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -57,19 +52,15 @@ document.addEventListener("DOMContentLoaded", () => {
   initEnvelopeInteraction();
   initCountdownTimer();
   initScrollAnimations();
-  initAudioPlayer();
   initTapRipples();
 });
 
 /* ==========================================================================
-   1. PAGE-LOAD INTRO LOADER (Gold ring drawing + Font/Music preload)
+   1. PAGE-LOAD INTRO LOADER (Gold ring drawing + Font preload)
    ========================================================================== */
 function initPageLoader() {
   const loader = document.getElementById("page-loader");
   if (!loader) return;
-
-  const audio = document.getElementById("bg-music");
-  if (audio) audio.load();
 
   // Wait for window load and web fonts
   const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
@@ -273,9 +264,6 @@ function initEnvelopeInteraction() {
   const triggerOpen = (event) => {
     if (hasOpened) return;
     hasOpened = true;
-
-    // 1. Play background music (safely triggered by this user click gesture)
-    playMusic();
 
     // 2. Trigger Sparkle Burst from the Wax Seal center
     const rect = waxSealBtn ? waxSealBtn.getBoundingClientRect() : envelopeWrapper.getBoundingClientRect();
@@ -518,7 +506,7 @@ function initScrollAnimations() {
    8. TAP RIPPLE EFFECT (Mobile & Click Micro-interaction)
    ========================================================================== */
 function initTapRipples() {
-  const targets = document.querySelectorAll(".luxury-btn, .music-toggle, .countdown-card");
+  const targets = document.querySelectorAll(".luxury-btn, .countdown-card");
   targets.forEach((target) => {
     target.addEventListener("pointerdown", (e) => {
       const rect = target.getBoundingClientRect();
@@ -536,128 +524,4 @@ function initTapRipples() {
   });
 }
 
-/* ==========================================================================
-   9. AUDIO CONTROLLER & SYNTHETIC HARP FALLBACK
-   ========================================================================== */
-let audioCtx = null;
-let synthInterval = null;
-let isSyntheticPlaying = false;
 
-function initAudioPlayer() {
-  const audio = document.getElementById("bg-music");
-  const musicBtn = document.getElementById("music-btn");
-  const musicLabel = document.getElementById("music-status-text");
-
-  if (!musicBtn) return;
-
-  const isMuted = localStorage.getItem(WEDDING_CONFIG.audio.storageKey) === "true";
-
-  musicBtn.addEventListener("click", () => {
-    if (isPlayingAudio()) {
-      pauseMusic();
-      localStorage.setItem(WEDDING_CONFIG.audio.storageKey, "true");
-    } else {
-      playMusic();
-      localStorage.setItem(WEDDING_CONFIG.audio.storageKey, "false");
-    }
-  });
-
-  if (!isMuted) {
-    musicLabel.textContent = "Play Music";
-  } else {
-    musicLabel.textContent = "Play Music";
-  }
-}
-
-function isPlayingAudio() {
-  const audio = document.getElementById("bg-music");
-  return (audio && !audio.paused && !audio.muted) || isSyntheticPlaying;
-}
-
-function playMusic() {
-  const audio = document.getElementById("bg-music");
-  const musicBtn = document.getElementById("music-btn");
-  const musicLabel = document.getElementById("music-status-text");
-
-  if (!audio) return;
-
-  audio.muted = false;
-  const playPromise = audio.play();
-
-  if (playPromise !== undefined) {
-    playPromise
-      .then(() => {
-        if (musicBtn) musicBtn.classList.add("is-playing");
-        if (musicLabel) musicLabel.textContent = "Pause";
-      })
-      .catch((error) => {
-        console.info(
-          "Custom MP3 not yet found; activating Web Audio gentle acoustic harp ambiance.",
-          error
-        );
-        startSyntheticAmbiance();
-        if (musicBtn) musicBtn.classList.add("is-playing");
-        if (musicLabel) musicLabel.textContent = "Pause";
-      });
-  }
-}
-
-function pauseMusic() {
-  const audio = document.getElementById("bg-music");
-  const musicBtn = document.getElementById("music-btn");
-  const musicLabel = document.getElementById("music-status-text");
-
-  if (audio) audio.pause();
-  stopSyntheticAmbiance();
-
-  if (musicBtn) musicBtn.classList.remove("is-playing");
-  if (musicLabel) musicLabel.textContent = "Play Music";
-}
-
-function startSyntheticAmbiance() {
-  if (isSyntheticPlaying) return;
-  try {
-    const AudioContext = window.AudioContext || window.webkitAudioContext;
-    if (!audioCtx) audioCtx = new AudioContext();
-    if (audioCtx.state === "suspended") audioCtx.resume();
-
-    isSyntheticPlaying = true;
-    const notes = [261.63, 329.63, 392.0, 493.88, 523.25, 587.33, 659.25];
-    let noteIndex = 0;
-
-    const playChime = () => {
-      if (!isSyntheticPlaying || !audioCtx) return;
-
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-
-      osc.type = "sine";
-      const freq = notes[noteIndex % notes.length];
-      noteIndex++;
-      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-
-      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 0.3);
-      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 3.2);
-
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-
-      osc.start();
-      osc.stop(audioCtx.currentTime + 3.3);
-    };
-
-    playChime();
-    synthInterval = setInterval(playChime, 1800);
-  } catch (err) {
-    console.warn("Web Audio not supported or blocked", err);
-  }
-}
-
-function stopSyntheticAmbiance() {
-  isSyntheticPlaying = false;
-  if (synthInterval) {
-    clearInterval(synthInterval);
-    synthInterval = null;
-  }
-}
