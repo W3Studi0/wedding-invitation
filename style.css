@@ -860,39 +860,9 @@ body.is-locked {
   transform: translateY(0);
 }
 
-/* Intro Staggered Name Reveal + Bismillah */
+/* Intro Section (Bismillah & Blessing) */
 .intro-reveal {
   padding: 2rem 0 1.5rem;
-}
-
-.intro-couple-reveal {
-  margin-bottom: 1.5rem;
-}
-
-.intro-step-1,
-.intro-step-2,
-.intro-step-3 {
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
-}
-
-.invitation-main.is-visible .intro-step-1 {
-  opacity: 1;
-  transform: translateY(0);
-  transition-delay: 0.15s;
-}
-
-.invitation-main.is-visible .intro-step-2 {
-  opacity: 1;
-  transform: translateY(0);
-  transition-delay: 0.6s;
-}
-
-.invitation-main.is-visible .intro-step-3 {
-  opacity: 1;
-  transform: translateY(0);
-  transition-delay: 1.05s;
 }
 
 .arabic-calligraphy {
